@@ -13,6 +13,8 @@ import { Footer } from './Footer'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useSetTheme } from '../hooks/useSetTheme'
 import { useSetAboutHeight } from '../hooks/useSetAboutHeight'
+import HeroParticles from './HeroParticles' // Import the particles component
+import CursorTrail from './CursorTrail'; // Import the cursor trail component
 
 export function PortfolioWebsite() {
   useScrollReveal();
@@ -20,7 +22,9 @@ export function PortfolioWebsite() {
   useSetAboutHeight();
 
   return (
-    <div className="min-h-screen bg-primary text-text">
+    <div className="min-h-screen bg-primary text-text relative"> {/* Added relative positioning */}
+      <CursorTrail /> {/* Added CursorTrail component */}
+      <HeroParticles /> {/* Added HeroParticles */}
       <Navigation />
       <main>
         <About />

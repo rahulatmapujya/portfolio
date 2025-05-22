@@ -27,6 +27,40 @@ export function About() {
           </div>
         </div>
       </div>
+
+      {/* Skills Constellation Section */}
+      <div className="skills-constellation-container w-full"> {/* Ensure it takes width for centering content */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> {/* Consistent content width */}
+          <h2 className="text-3xl font-bold text-center mb-16 text-accent rotate-in reveal-on-scroll">
+            My Skillset Constellation
+          </h2>
+          <div className="constellation-map relative w-full max-w-4xl mx-auto aspect-video sm:aspect-[2.35/1] md:min-h-[450px]"> 
+            {portfolioContent.skills.map((skill, index) => {
+              // Basic pseudo-random but somewhat stable positioning based on index and category length
+              const xPos = (index * 30 + (skill.category.length % 10) * 3) % 85 + 5;
+              const yPos = (index * 20 + (skill.category.length % 15) * 2) % 75 + 10;
+              
+              return (
+                <div 
+                  key={skill.category} 
+                  className="skill-star-main group" 
+                  style={{ 
+                    top: `${yPos}%`, 
+                    left: `${xPos}%`,
+                    animationDelay: `${index * 0.1}s` // For staggered fade-in if desired
+                  }}
+                >
+                  <span className="star-label">{skill.category}</span>
+                  <div className="skill-details-tooltip"> {/* Removed group-hover from here for direct CSS control */}
+                    <p className="font-semibold mb-1">Details:</p>
+                    {skill.details}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

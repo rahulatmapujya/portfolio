@@ -28,11 +28,12 @@
 
 /* Hover effect for interactive elements */
 a, button, .interactive {
-  transition: all 0.3s ease;
+  transition: all 0.3s ease-in-out; /* Updated easing */
 }
 
-a:hover, button:hover, .interactive:hover {
-  transform: translateY(-3px);
+a:hover, button:hover, .interactive:hover,
+a:focus-visible, button:focus-visible, .interactive:focus-visible { /* Added focus-visible and combined */
+  transform: translateY(-3px) scale(1.03); /* Added scale */
 }
 
 /* Smooth color transition */
@@ -47,10 +48,10 @@ a:hover, button:hover, .interactive:hover {
   transition: filter 300ms;
 }
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+  filter: drop-shadow(0 0 2em var(--color-accent)); /* Updated */
 }
 .logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+  filter: drop-shadow(0 0 2em var(--color-accent)); /* Updated */
 }
 
 @keyframes logo-spin {
@@ -73,13 +74,18 @@ a:hover, button:hover, .interactive:hover {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.card { /* Ensure card has position relative for inset shadow to align perfectly if needed, though usually not required for box-shadow */
+  padding: 2em;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Updated easing */
+}
+
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  box-shadow: inset 0 0 0 1.5px var(--color-accent), 0 6px 12px rgba(0,0,0,0.5); /* Added inset accent shadow and slightly darker drop shadow */
 }
 
 .read-the-docs {
-  color: #888;
+  color: var(--color-secondary); /* Updated for better contrast/less emphasis on dark theme */
 }
 
 /* Animated underline effect for links */
@@ -130,4 +136,488 @@ a:hover::after {
 .sm\:line-clamp-none {
   -webkit-line-clamp: unset;
   overflow: visible;
+}
+
+/* Social Media Icons Example */
+.social-icon {
+  color: var(--color-text); /* Default color */
+  display: inline-block; /* Ensures transform is applied correctly */
+  transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.social-icon:hover, .social-icon:focus-visible {
+  color: var(--color-accent);
+  transform: translateY(-2px) scale(1.1);
+}
+
+/* === Project Card ("Cosmic Card") Styles === */
+.project-card.cosmic-card {
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  min-height: 320px; /* Adjust as needed */
+  transition: transform 0.35s ease-in-out, box-shadow 0.35s ease-in-out, border 0.35s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  border: 1px solid transparent;
+  display: flex; /* For bottom-aligning the name container */
+  flex-direction: column;
+  justify-content: flex-end; /* Aligns project-name-container to the bottom */
+}
+
+.project-card.cosmic-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.45), 0 0 25px rgba(157, 78, 221, 0.35); /* Accent color glow */
+  border: 1px solid var(--color-accent);
+}
+
+/* Always visible project name container at the bottom */
+.project-card .project-name-container {
+  background: linear-gradient(transparent, rgba(11, 12, 16, 0.8) 30%); /* Darker scrim for name readability */
+  padding: 1.5rem 1.5rem 1rem 1.5rem; /* More padding at top for gradient effect */
+  position: relative; /* Ensure it's part of the flow but can have z-index if needed */
+  z-index: 10; /* Above the background image, below the hover overlay */
+  transition: background-color 0.3s ease-in-out;
+}
+
+.project-card .project-name-container h3 {
+  color: var(--color-text);
+  margin-bottom: 0; /* Remove default margin if any */
+  font-size: 1.25rem; /* Slightly larger for visibility */
+  font-weight: 700; /* Montserrat Bold */
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+
+/* Overlay for additional content, appears on hover */
+.project-card .card-content-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(26, 26, 46, 0.85); /* Darker overlay for content */
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Content starts from top */
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  z-index: 20; /* Above name container on hover */
+  overflow-y: auto; /* Allow scrolling if content overflows */
+}
+
+.project-card.cosmic-card:hover .card-content-overlay {
+  opacity: 1;
+}
+
+.project-card .content-scroll-wrapper {
+  /* This wrapper can be used if you want to ensure padding even with scrollbar */
+}
+
+.project-card .description-truncate {
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Show 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 1rem;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.6;
+  color: var(--color-text); /* Ensure text is light on dark overlay */
+  max-height: calc(1.6em * 3); /* Fallback for max-height */
+}
+
+.project-card .tech-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-card .tech-tag {
+  background-color: var(--color-secondary);
+  color: var(--color-text); /* Text color on secondary background */
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-card .tech-tag:hover {
+  background-color: var(--color-accent);
+  color: #FFFFFF; /* White text on accent hover for pop */
+}
+
+.project-card .project-links {
+  display: flex;
+  gap: 1.25rem; /* Increased gap */
+  margin-top: auto; /* Pushes links to the bottom of the overlay if content is short */
+  padding-top: 0.5rem; /* Space above links */
+}
+
+.project-card .icon-button {
+  color: var(--color-text);
+  font-size: 1.75rem; /* Larger icons */
+  transition: color 0.2s ease, transform 0.2s ease;
+  line-height: 1; /* Align icons better if they have weird default line-height */
+}
+
+.project-card .icon-button:hover {
+  color: var(--color-accent);
+  transform: scale(1.15);
+}
+
+/* === Body Scroll Lock === */
+.body-no-scroll {
+  overflow: hidden;
+}
+
+/* === Menu Trigger (Hamburger/Close Icon) === */
+.menu-trigger {
+  position: fixed; /* Changed from absolute to fixed in Navigation.tsx, ensure consistency */
+  top: 1rem; /* Adjust as needed, matches h-16 header padding */
+  right: 1rem; /* Adjust as needed */
+  z-index: 1100; /* Above overlay initially, or as high as needed */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  width: 44px; /* Container size */
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center lines vertically */
+  align-items: center; /* Center lines horizontally */
+}
+
+.menu-trigger .hamburger-line {
+  display: block;
+  width: 28px; /* Line width */
+  height: 3px;
+  background-color: var(--color-text); /* Use text color for visibility on transparent header */
+  border-radius: 1px;
+  transition: transform 0.3s ease-in-out, opacity 0.2s ease-in-out;
+  margin: 3px 0; /* Spacing between lines */
+}
+
+.menu-trigger.open .hamburger-line.line-1 {
+  transform: translateY(9px) rotate(45deg); /* Adjust based on line height + margin */
+}
+
+.menu-trigger.open .hamburger-line.line-2 {
+  opacity: 0;
+  transform: translateX(-10px); /* Optional: slide out */
+}
+
+.menu-trigger.open .hamburger-line.line-3 {
+  transform: translateY(-9px) rotate(-45deg); /* Adjust based on line height + margin */
+}
+
+/* === Overlay Menu === */
+.overlay-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Using the actual RGB values for --color-primary: #1A1A2E -> 26, 26, 46 */
+  background-color: rgba(26, 26, 46, 0.97); /* Slightly more opaque */
+  z-index: 1050; /* Below trigger, above other content */
+  display: flex;
+  flex-direction: column; /* To position close button and nav */
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease-in-out, visibility 0s linear 0.4s;
+}
+
+.overlay-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.overlay-menu-close-button {
+  position: absolute;
+  top: 1.25rem; /* ~20px */
+  right: 1.25rem; /* ~20px */
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: 2.25rem; /* Larger close icon */
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+  transition: color 0.3s ease, transform 0.3s ease;
+  z-index: 1051; /* Ensure it's clickable over other menu content if any overlap */
+}
+
+.overlay-menu-close-button:hover,
+.overlay-menu-close-button:focus {
+  color: var(--color-accent);
+  transform: rotate(90deg) scale(1.1);
+  outline: none;
+}
+
+.overlay-menu nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.overlay-menu .overlay-menu-list-item {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  margin: 2rem 0; /* Increased spacing */
+}
+
+/* Staggered animation when menu is open */
+.overlay-menu.open .overlay-menu-list-item {
+  opacity: 1;
+  transform: translateY(0);
+  /* transition-delay is handled by inline style in OverlayMenu.tsx */
+}
+
+
+.overlay-menu a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.25rem; /* Slightly larger for impact */
+  font-weight: 600; /* Bold */
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  position: relative;
+  transition: color 0.3s ease-in-out;
+  display: inline-block; /* For better hover effects if needed */
+}
+
+.overlay-menu a:hover,
+.overlay-menu a:focus {
+  color: var(--color-accent);
+  outline: none;
+}
+
+.overlay-menu a:hover::before, /* Example accent: glowing dot from left */
+.overlay-menu a:focus::before {
+  content: '';
+  position: absolute;
+  left: -15px; /* Adjusted for larger text */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-accent), 0 0 15px var(--color-accent);
+  opacity: 0;
+  animation: fadeInGlowDot 0.3s ease forwards;
+}
+
+@keyframes fadeInGlowDot {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Visually hidden class for accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* === Skills Constellation Showcase === */
+.skills-constellation-container {
+  margin-top: 4rem;
+  padding-bottom: 4rem;
+  /* background-color: rgba(var(--color-secondary-rgb), 0.1); Optional: to see the container bounds */
+}
+
+.constellation-map {
+  position: relative; /* Crucial for absolute positioning of stars */
+  min-height: 450px; /* Default min-height, adjust aspect ratio for responsiveness */
+  /* aspect-video sm:aspect-[2.35/1] can be kept on the JSX element directly */
+}
+
+.skill-star-main {
+  position: absolute;
+  width: 100px; /* Example size */
+  height: 100px;
+  background-color: var(--color-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-text);
+  font-size: 0.8rem; /* Smaller font for fitting category names */
+  font-weight: 600; /* Make it a bit bolder */
+  padding: 8px; /* Padding for text inside */
+  cursor: default; /* Indicate it's not a typical button */
+  transition: transform 0.35s ease-in-out, box-shadow 0.35s ease-in-out;
+  box-shadow: 0 0 12px rgba(var(--color-accent-rgb), 0.4);
+  animation: pulseStar 3s infinite ease-in-out alternate;
+  opacity: 0; /* Initial state for staggered animation */
+  animation: fadeInStarFromConstellation 0.5s ease-out forwards; /* Renamed animation for clarity */
+  /* animation-delay is applied inline in About.tsx */
+}
+
+.skill-star-main:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 22px rgba(var(--color-accent-rgb), 0.75);
+  z-index: 10; /* Bring hovered star to front */
+}
+
+.skill-star-main .star-label {
+  z-index: 1; /* Ensure label is above background effects if any */
+  pointer-events: none; /* So hover on text still triggers star hover */
+}
+
+.skill-details-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px); /* Position above the star with a small gap */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+  padding: 12px;
+  border-radius: 8px;
+  width: max-content;
+  max-width: 280px; /* Increased max-width */
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.5;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0s linear 0.3s;
+  z-index: 20; /* Above other stars */
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.skill-star-main:hover .skill-details-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s; /* Show immediately on hover */
+  pointer-events: auto; /* Allow text selection if needed */
+}
+
+/* Keyframes for star pulsing and fade-in */
+@keyframes pulseStar {
+  0% {
+    box-shadow: 0 0 12px rgba(var(--color-accent-rgb), 0.4);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(var(--color-accent-rgb), 0.7);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fadeInStarFromConstellation { /* Renamed to avoid conflict if fadeInStar is used elsewhere */
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* === Cursor Trail Effect === */
+.cursor-orb {
+  position: fixed;
+  top: 0; /* JS will set transform for actual position */
+  left: 0; /* JS will set transform for actual position */
+  width: 20px; /* ORB_SIZE */
+  height: 20px; /* ORB_SIZE */
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen; /* Optional: for color blending */
+  transform: translate(-50%, -50%); /* Center on cursor tip */
+  box-shadow: 0 0 10px var(--color-accent), 0 0 15px var(--color-accent); /* Glow effect */
+  will-change: transform;
+  /* transition: transform 0.05s linear; Slightly smoother, but can feel laggy. JS direct update is often better. */
+}
+
+.cursor-particle {
+  position: fixed;
+  top: 0; /* JS will set transform */
+  left: 0; /* JS will set transform */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998; /* Below main orb */
+  mix-blend-mode: screen; /* Optional */
+  transform: translate(-50%, -50%); /* Center on its x,y coordinates */
+  will-change: transform, opacity;
+  /* background-color, width, height, opacity are set by inline styles in CursorTrail.tsx */
+}
+
+
+/* === Contact Nexus Card === */
+.contact-nexus-card {
+  background-color: var(--color-secondary);
+  padding: 2rem 2.5rem; /* Padding for the card */
+  border-radius: 12px;
+  max-width: 500px; /* Max width of the card */
+  /* mx-auto is already applied in Contact.tsx */
+  margin-top: 3rem; /* Space from the intro paragraph */
+  box-shadow: 0 8px 25px rgba(var(--color-primary-rgb), 0.5), 0 0 15px rgba(var(--color-accent-rgb), 0.2);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.3);
+}
+
+.contact-nexus-card h3 { /* Styling for "Let's Connect" heading within the card */
+  /* text-2xl font-semibold text-center mb-8 text-accent already applied via Tailwind in Contact.tsx */
+  /* No additional specific CSS needed here unless overriding Tailwind */
+}
+
+.contact-link-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Space between icon and text */
+  padding: 0.85rem 1.25rem; /* Padding inside each link item */
+  background-color: rgba(var(--color-primary-rgb), 0.6); /* Slightly transparent primary for item background */
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-link-item:hover {
+  background-color: var(--color-accent);
+  color: #FFFFFF; /* White text on accent background */
+  transform: translateY(-4px) scale(1.03); /* Lift and slightly scale */
+  box-shadow: 0 5px 15px rgba(var(--color-accent-rgb), 0.45);
+}
+
+.contact-link-item:hover .contact-icon,
+.contact-link-item:hover .contact-text {
+  color: #FFFFFF; /* Ensure icon and text within the link also change to white on hover */
+}
+
+.contact-icon {
+  color: var(--color-accent); /* Initial icon color is accent */
+  /* size is controlled inline in Contact.tsx (size={28}) */
+  transition: color 0.3s ease; /* Smooth transition for icon color */
+}
+
+.contact-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text); /* Initial text color */
+  transition: color 0.3s ease; /* Smooth transition for text color */
 }

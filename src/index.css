@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Open Sans', sans-serif; /* Updated default font */
   line-height: 1.5;
   font-weight: 400;
 
@@ -12,11 +12,17 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Our custom color variables */
-  --color-primary: #F5F5F5;
-  --color-secondary: #D8D2C2;
-  --color-accent: #B17457;
-  --color-text: #4A4947;
+  /* Deep Space Amethyst color palette */
+  --color-primary: #1A1A2E;
+  --color-secondary: #2A2A4E;
+  --color-accent: #9D4EDD;
+  --color-text: #F0F0F0;
+
+  /* RGB versions for use in rgba() */
+  --color-primary-rgb: 26, 26, 46; /* #1A1A2E */
+  --color-secondary-rgb: 42, 42, 78; /* #2A2A4E */
+  --color-accent-rgb: 157, 78, 221; /* #9D4EDD */
+  --color-text-rgb: 240, 240, 240; /* #F0F0F0 */
 }
 
 body {
@@ -25,23 +31,30 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  background-color: var(--color-primary);
-  color: var(--color-text);
+  background-color: var(--color-primary); /* Updated */
+  color: var(--color-text); /* Updated */
   scroll-behavior: smooth!important;
 }
 
 a {
   font-weight: 500;
-  color: var(--color-accent);
+  color: var(--color-accent); /* Updated */
   text-decoration: inherit;
 }
 a:hover {
-  color: var(--color-secondary);
+  color: #B36BFF; /* Lighter Amethyst for hover */
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif; /* Updated */
+  color: var(--color-text); /* Updated */
+}
+
+/* Specific heading styles if needed, h1 is already defined below */
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
+  /* font-family and color are inherited from h1-h6 rule above */
 }
 
 button {
@@ -50,18 +63,25 @@ button {
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
-  font-family: inherit;
-  background-color: var(--color-accent);
-  color: var(--color-primary);
+  font-family: inherit; /* Inherits Open Sans */
+  background-color: var(--color-accent); /* Updated */
+  color: var(--color-text); /* Updated for contrast */
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: background-color 0.25s, border-color 0.25s;
 }
 button:hover {
-  border-color: var(--color-secondary);
+  background-color: #B36BFF; /* Lighter Amethyst for hover */
+  border-color: var(--color-accent); /* Keep or adjust border for visibility */
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+button:focus-visible { /* Updated for specific focus styling */
+  outline: none; /* Remove default outline */
+  box-shadow: 0 0 0 3px var(--color-secondary); /* Custom shadow for focus, secondary color for less intensity than accent */
+}
+
+a:focus-visible { /* Custom focus for links */
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  /* scale transform is handled in App.css by the .interactive rule if 'a' is also '.interactive' or by direct 'a:focus-visible' rule */
 }
 
 #root {
