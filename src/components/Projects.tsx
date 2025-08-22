@@ -21,13 +21,20 @@ export function Projects() {
                     Projects
                 </h2>
                 {portfolioContent.projects.map((project, index) => (
-                    <div key={index} className="mb-8 border border-text overflow-hidden sm:rounded-lg fade-in reveal-on-scroll">
+          <article key={index} className="mb-8 border border-text overflow-hidden sm:rounded-lg fade-in reveal-on-scroll">
                         <div className="px-4 py-5 sm:px-6">
                             <h3 className="text-lg leading-6 font-medium text-accent">
                                 {project.name}
                             </h3>
                         </div>
                         <div className="px-4 py-5 sm:p-6">
+                            {project.image && (
+                                <img
+                                    src={project.image}
+                                    alt={project.name}
+                                    className="mb-4 w-full h-auto rounded-lg"
+                                />
+                            )}
                             <p className={`text-text mb-4 ${!isProjectExpanded(index) ? 'line-clamp-3 sm:line-clamp-none' : ''}`}>
                                 {project.description}
                             </p>
@@ -47,7 +54,7 @@ export function Projects() {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 ))}
             </div>
         </section>

@@ -3,7 +3,7 @@ import { portfolioContent } from '../data/portfolioContent';
 
 export function useSetTheme() {
   useEffect(() => {
-    Object.entries(portfolioContent.colors).forEach(([_key, value]) => {
+    Object.values(portfolioContent.colors).forEach((value) => {
       document.documentElement.style.setProperty(value.name, value.value);
     });
   }, []);

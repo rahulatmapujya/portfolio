@@ -21,7 +21,7 @@ export function Experience() {
           Work Experience
         </h2>
         {portfolioContent.experience.map((job, index) => (
-          <div key={index} className="mb-8 border border-text overflow-hidden sm:rounded-lg fade-in reveal-on-scroll">
+          <article key={index} className="mb-8 border border-text overflow-hidden sm:rounded-lg fade-in reveal-on-scroll">
             <div className="px-4 py-5 sm:px-6">
               <h3 className="text-lg leading-6 font-medium text-accent">
                 {job.title}
@@ -41,7 +41,7 @@ export function Experience() {
                 {isJobExpanded(index) ? 'Show Less' : 'Show More'}
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

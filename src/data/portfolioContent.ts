@@ -32,6 +32,7 @@ export const portfolioContent = {
   projects: [
     {
       name: "AI-Powered Internal Chatbot for Enhanced Information Retrieval",
+      image: "/images/ai-chatbot.jpeg",
       description: "Led the development of a state-of-the-art AI-powered chatbot designed to significantly streamline information retrieval for internal users. This sophisticated solution was built using Azure OpenAI, SharePoint Framework (SPFx), Azure Functions, and Azure AI Search with the Retrieval-Augmented Generation (RAG) Framework. By integrating and leveraging internal company data, the chatbot delivers precise and contextually relevant responses, thereby dramatically improving the efficiency and accuracy of accessing critical information.",
       technologies: "Azure OpenAI, SharePoint Framework (SPFx), Azure Functions, Azure AI Search, Retrieval-Augmented Generation (RAG)model"
     },
